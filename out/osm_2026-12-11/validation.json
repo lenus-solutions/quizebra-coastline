@@ -1,0 +1,1007 @@
+{
+ "resolutions": [
+  4,
+  5,
+  6,
+  7
+ ],
+ "factbook_vs_wri": {
+  "n": 144,
+  "spearman": 0.931,
+  "kendall": 0.79,
+  "pearson_log10": 0.937,
+  "median_ratio": 0.589,
+  "ratio_iqr": [
+   0.393,
+   0.783
+  ],
+  "sd_log10_ratio": 0.271,
+  "top20_overlap": 16,
+  "size_free_spearman": 0.898,
+  "largest_above": [
+   [
+    "FSM",
+    4.72
+   ],
+   [
+    "MAR",
+    1.47
+   ],
+   [
+    "DNK",
+    1.38
+   ],
+   [
+    "ISR",
+    1.33
+   ],
+   [
+    "EST",
+    1.28
+   ],
+   [
+    "SVN",
+    1.15
+   ],
+   [
+    "JAM",
+    1.14
+   ],
+   [
+    "PHL",
+    1.07
+   ],
+   [
+    "TGO",
+    1.06
+   ],
+   [
+    "HRV",
+    1.03
+   ]
+  ],
+  "largest_below": [
+   [
+    "FIN",
+    0.04
+   ],
+   [
+    "CHL",
+    0.08
+   ],
+   [
+    "GNB",
+    0.11
+   ],
+   [
+    "SWE",
+    0.12
+   ],
+   [
+    "MMR",
+    0.13
+   ],
+   [
+    "USA",
+    0.15
+   ],
+   [
+    "GMB",
+    0.16
+   ],
+   [
+    "BGD",
+    0.18
+   ],
+   [
+    "MHL",
+    0.18
+   ],
+   [
+    "KOR",
+    0.19
+   ]
+  ]
+ },
+ "landlocked": {
+  "ours_zero": 45,
+  "factbook_zero": 45,
+  "zero_only_ours": [],
+  "zero_only_factbook": []
+ },
+ "r4": {
+  "vs_factbook": {
+   "n": 152,
+   "spearman": 0.949,
+   "kendall": 0.832,
+   "pearson_log10": 0.948,
+   "median_ratio": 0.923,
+   "ratio_iqr": [
+    0.74,
+    1.058
+   ],
+   "sd_log10_ratio": 0.244,
+   "top20_overlap": 17,
+   "size_free_spearman": 0.938,
+   "largest_above": [
+    [
+     "TUV",
+     17.36
+    ],
+    [
+     "MHL",
+     6.72
+    ],
+    [
+     "MDV",
+     2.74
+    ],
+    [
+     "MUS",
+     2.51
+    ],
+    [
+     "FJI",
+     2.5
+    ],
+    [
+     "SYC",
+     2.1
+    ],
+    [
+     "PNG",
+     2.06
+    ],
+    [
+     "TON",
+     1.96
+    ],
+    [
+     "VCT",
+     1.84
+    ],
+    [
+     "MMR",
+     1.73
+    ]
+   ],
+   "largest_below": [
+    [
+     "HRV",
+     0.18
+    ],
+    [
+     "SGP",
+     0.18
+    ],
+    [
+     "EST",
+     0.23
+    ],
+    [
+     "DNK",
+     0.23
+    ],
+    [
+     "NOR",
+     0.25
+    ],
+    [
+     "PLW",
+     0.27
+    ],
+    [
+     "SVN",
+     0.29
+    ],
+    [
+     "CAN",
+     0.32
+    ],
+    [
+     "FSM",
+     0.33
+    ],
+    [
+     "PHL",
+     0.34
+    ]
+   ]
+  },
+  "vs_wri": {
+   "n": 144,
+   "spearman": 0.957,
+   "kendall": 0.831,
+   "pearson_log10": 0.959,
+   "median_ratio": 0.452,
+   "ratio_iqr": [
+    0.347,
+    0.653
+   ],
+   "sd_log10_ratio": 0.224,
+   "top20_overlap": 17,
+   "size_free_spearman": 0.932,
+   "largest_above": [
+    [
+     "FSM",
+     1.56
+    ],
+    [
+     "SYC",
+     1.38
+    ],
+    [
+     "BEL",
+     1.3
+    ],
+    [
+     "MHL",
+     1.18
+    ],
+    [
+     "TGO",
+     1.15
+    ],
+    [
+     "JOR",
+     1.03
+    ],
+    [
+     "ISR",
+     0.92
+    ],
+    [
+     "TON",
+     0.9
+    ],
+    [
+     "MUS",
+     0.9
+    ],
+    [
+     "KIR",
+     0.9
+    ]
+   ],
+   "largest_below": [
+    [
+     "FIN",
+     0.06
+    ],
+    [
+     "SWE",
+     0.12
+    ],
+    [
+     "SGP",
+     0.13
+    ],
+    [
+     "CHL",
+     0.14
+    ],
+    [
+     "GMB",
+     0.14
+    ],
+    [
+     "NOR",
+     0.17
+    ],
+    [
+     "GNB",
+     0.18
+    ],
+    [
+     "HRV",
+     0.19
+    ],
+    [
+     "KOR",
+     0.19
+    ],
+    [
+     "COD",
+     0.2
+    ]
+   ]
+  }
+ },
+ "r5": {
+  "vs_factbook": {
+   "n": 152,
+   "spearman": 0.953,
+   "kendall": 0.836,
+   "pearson_log10": 0.957,
+   "median_ratio": 0.993,
+   "ratio_iqr": [
+    0.817,
+    1.249
+   ],
+   "sd_log10_ratio": 0.224,
+   "top20_overlap": 17,
+   "size_free_spearman": 0.938,
+   "largest_above": [
+    [
+     "TUV",
+     9.69
+    ],
+    [
+     "MHL",
+     6.06
+    ],
+    [
+     "MDV",
+     3.57
+    ],
+    [
+     "CHL",
+     2.76
+    ],
+    [
+     "FJI",
+     2.62
+    ],
+    [
+     "MMR",
+     2.55
+    ],
+    [
+     "GNB",
+     2.47
+    ],
+    [
+     "FIN",
+     2.42
+    ],
+    [
+     "PNG",
+     2.41
+    ],
+    [
+     "MUS",
+     2.32
+    ]
+   ],
+   "largest_below": [
+    [
+     "PLW",
+     0.19
+    ],
+    [
+     "FSM",
+     0.24
+    ],
+    [
+     "HRV",
+     0.27
+    ],
+    [
+     "EST",
+     0.31
+    ],
+    [
+     "SGP",
+     0.37
+    ],
+    [
+     "DNK",
+     0.38
+    ],
+    [
+     "SVN",
+     0.42
+    ],
+    [
+     "BIH",
+     0.42
+    ],
+    [
+     "NOR",
+     0.43
+    ],
+    [
+     "MNE",
+     0.45
+    ]
+   ]
+  },
+  "vs_wri": {
+   "n": 144,
+   "spearman": 0.976,
+   "kendall": 0.873,
+   "pearson_log10": 0.974,
+   "median_ratio": 0.533,
+   "ratio_iqr": [
+    0.418,
+    0.701
+   ],
+   "sd_log10_ratio": 0.177,
+   "top20_overlap": 17,
+   "size_free_spearman": 0.956,
+   "largest_above": [
+    [
+     "MDV",
+     1.15
+    ],
+    [
+     "FSM",
+     1.13
+    ],
+    [
+     "MHL",
+     1.06
+    ],
+    [
+     "BEL",
+     1.04
+    ],
+    [
+     "TGO",
+     1.03
+    ],
+    [
+     "JOR",
+     0.97
+    ],
+    [
+     "SYC",
+     0.94
+    ],
+    [
+     "ISR",
+     0.94
+    ],
+    [
+     "LBY",
+     0.86
+    ],
+    [
+     "NAM",
+     0.85
+    ]
+   ],
+   "largest_below": [
+    [
+     "FIN",
+     0.1
+    ],
+    [
+     "SWE",
+     0.16
+    ],
+    [
+     "GMB",
+     0.17
+    ],
+    [
+     "COD",
+     0.18
+    ],
+    [
+     "CHL",
+     0.23
+    ],
+    [
+     "NGA",
+     0.26
+    ],
+    [
+     "CMR",
+     0.26
+    ],
+    [
+     "SGP",
+     0.27
+    ],
+    [
+     "BRA",
+     0.27
+    ],
+    [
+     "GNB",
+     0.27
+    ]
+   ]
+  }
+ },
+ "r6": {
+  "vs_factbook": {
+   "n": 152,
+   "spearman": 0.95,
+   "kendall": 0.829,
+   "pearson_log10": 0.957,
+   "median_ratio": 1.071,
+   "ratio_iqr": [
+    0.931,
+    1.465
+   ],
+   "sd_log10_ratio": 0.227,
+   "top20_overlap": 16,
+   "size_free_spearman": 0.929,
+   "largest_above": [
+    [
+     "TUV",
+     7.97
+    ],
+    [
+     "MHL",
+     5.6
+    ],
+    [
+     "CHL",
+     4.71
+    ],
+    [
+     "FIN",
+     4.43
+    ],
+    [
+     "MDV",
+     4.12
+    ],
+    [
+     "GNB",
+     3.63
+    ],
+    [
+     "MMR",
+     3.58
+    ],
+    [
+     "BGD",
+     3.39
+    ],
+    [
+     "USA",
+     2.83
+    ],
+    [
+     "PNG",
+     2.77
+    ]
+   ],
+   "largest_below": [
+    [
+     "PLW",
+     0.19
+    ],
+    [
+     "FSM",
+     0.21
+    ],
+    [
+     "EST",
+     0.42
+    ],
+    [
+     "HRV",
+     0.42
+    ],
+    [
+     "BIH",
+     0.49
+    ],
+    [
+     "SVN",
+     0.52
+    ],
+    [
+     "MNE",
+     0.53
+    ],
+    [
+     "DNK",
+     0.53
+    ],
+    [
+     "MLT",
+     0.53
+    ],
+    [
+     "JPN",
+     0.55
+    ]
+   ]
+  },
+  "vs_wri": {
+   "n": 144,
+   "spearman": 0.985,
+   "kendall": 0.904,
+   "pearson_log10": 0.983,
+   "median_ratio": 0.624,
+   "ratio_iqr": [
+    0.522,
+    0.76
+   ],
+   "sd_log10_ratio": 0.143,
+   "top20_overlap": 19,
+   "size_free_spearman": 0.973,
+   "largest_above": [
+    [
+     "MDV",
+     1.33
+    ],
+    [
+     "TGO",
+     1.13
+    ],
+    [
+     "BHR",
+     1.05
+    ],
+    [
+     "JOR",
+     1.03
+    ],
+    [
+     "BEL",
+     1.0
+    ],
+    [
+     "MHL",
+     0.98
+    ],
+    [
+     "FSM",
+     0.97
+    ],
+    [
+     "ISR",
+     0.97
+    ],
+    [
+     "YEM",
+     0.92
+    ],
+    [
+     "BRB",
+     0.91
+    ]
+   ],
+   "largest_below": [
+    [
+     "GMB",
+     0.17
+    ],
+    [
+     "FIN",
+     0.18
+    ],
+    [
+     "COD",
+     0.21
+    ],
+    [
+     "SWE",
+     0.25
+    ],
+    [
+     "NGA",
+     0.27
+    ],
+    [
+     "BRA",
+     0.33
+    ],
+    [
+     "CMR",
+     0.34
+    ],
+    [
+     "ROU",
+     0.35
+    ],
+    [
+     "VNM",
+     0.36
+    ],
+    [
+     "CHL",
+     0.39
+    ]
+   ]
+  }
+ },
+ "r7": {
+  "vs_factbook": {
+   "n": 152,
+   "spearman": 0.947,
+   "kendall": 0.824,
+   "pearson_log10": 0.954,
+   "median_ratio": 1.186,
+   "ratio_iqr": [
+    0.994,
+    1.717
+   ],
+   "sd_log10_ratio": 0.238,
+   "top20_overlap": 16,
+   "size_free_spearman": 0.916,
+   "largest_above": [
+    [
+     "FIN",
+     8.3
+    ],
+    [
+     "CHL",
+     7.36
+    ],
+    [
+     "TUV",
+     6.9
+    ],
+    [
+     "BGD",
+     5.28
+    ],
+    [
+     "MHL",
+     4.96
+    ],
+    [
+     "GNB",
+     4.8
+    ],
+    [
+     "MMR",
+     4.8
+    ],
+    [
+     "USA",
+     3.82
+    ],
+    [
+     "GIN",
+     3.64
+    ],
+    [
+     "MDV",
+     3.62
+    ]
+   ],
+   "largest_below": [
+    [
+     "FSM",
+     0.18
+    ],
+    [
+     "PLW",
+     0.23
+    ],
+    [
+     "EST",
+     0.52
+    ],
+    [
+     "NRU",
+     0.58
+    ],
+    [
+     "HRV",
+     0.6
+    ],
+    [
+     "SVN",
+     0.63
+    ],
+    [
+     "MLT",
+     0.66
+    ],
+    [
+     "MNE",
+     0.67
+    ],
+    [
+     "JPN",
+     0.68
+    ],
+    [
+     "DNK",
+     0.68
+    ]
+   ]
+  },
+  "vs_wri": {
+   "n": 144,
+   "spearman": 0.989,
+   "kendall": 0.921,
+   "pearson_log10": 0.987,
+   "median_ratio": 0.731,
+   "ratio_iqr": [
+    0.631,
+    0.829
+   ],
+   "sd_log10_ratio": 0.123,
+   "top20_overlap": 20,
+   "size_free_spearman": 0.98,
+   "largest_above": [
+    [
+     "BHR",
+     1.39
+    ],
+    [
+     "MDV",
+     1.16
+    ],
+    [
+     "TGO",
+     1.12
+    ],
+    [
+     "JOR",
+     1.1
+    ],
+    [
+     "ISR",
+     1.01
+    ],
+    [
+     "BEL",
+     0.99
+    ],
+    [
+     "YEM",
+     0.97
+    ],
+    [
+     "BRB",
+     0.95
+    ],
+    [
+     "GTM",
+     0.94
+    ],
+    [
+     "DNK",
+     0.94
+    ]
+   ],
+   "largest_below": [
+    [
+     "GMB",
+     0.18
+    ],
+    [
+     "COD",
+     0.2
+    ],
+    [
+     "NGA",
+     0.28
+    ],
+    [
+     "FIN",
+     0.33
+    ],
+    [
+     "CMR",
+     0.39
+    ],
+    [
+     "ROU",
+     0.39
+    ],
+    [
+     "SWE",
+     0.41
+    ],
+    [
+     "BRA",
+     0.41
+    ],
+    [
+     "GUY",
+     0.44
+    ],
+    [
+     "VNM",
+     0.44
+    ]
+   ]
+  }
+ },
+ "polyline_vs_factbook": {
+  "n": 152,
+  "spearman": 0.93,
+  "kendall": 0.791,
+  "pearson_log10": 0.938,
+  "median_ratio": 1.762,
+  "ratio_iqr": [
+   1.273,
+   2.863
+  ],
+  "sd_log10_ratio": 0.291,
+  "top20_overlap": 15,
+  "size_free_spearman": 0.889,
+  "largest_above": [
+   [
+    "FIN",
+    35.99
+   ],
+   [
+    "CHL",
+    16.69
+   ],
+   [
+    "SWE",
+    12.4
+   ],
+   [
+    "TUV",
+    10.1
+   ],
+   [
+    "BGD",
+    9.17
+   ],
+   [
+    "USA",
+    8.84
+   ],
+   [
+    "MMR",
+    8.22
+   ],
+   [
+    "GNB",
+    8.19
+   ],
+   [
+    "GIN",
+    7.2
+   ],
+   [
+    "BLZ",
+    6.45
+   ]
+  ],
+  "largest_below": [
+   [
+    "FSM",
+    0.23
+   ],
+   [
+    "PLW",
+    0.6
+   ],
+   [
+    "NRU",
+    0.64
+   ],
+   [
+    "MAR",
+    0.75
+   ],
+   [
+    "JAM",
+    0.95
+   ],
+   [
+    "COD",
+    1.0
+   ],
+   [
+    "KNA",
+    1.01
+   ],
+   [
+    "PHL",
+    1.03
+   ],
+   [
+    "BEN",
+    1.05
+   ],
+   [
+    "CIV",
+    1.05
+   ]
+  ]
+ },
+ "scaling_check": {
+  "n": 125,
+  "spearman_slope_vs_log_wri_ratio": -0.324,
+  "note": "steeper (more negative) slope should go with a larger WRI/ours ratio: expect a negative correlation"
+ }
+}

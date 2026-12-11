@@ -1,0 +1,12 @@
+{
+  "title": "Coastline length of every country",
+  "upload_type": "dataset",
+  "description": "<p>Coastline length of 197 countries and 73 further areas (territories, disputed areas, Antarctica), measured with one method for the whole world: H3 hexagon grids of four cell sizes (about 35, 13, 5 and 2 km) laid over the OpenStreetMap coastline, counting the cells the coast passes through, mean of 20 random grid placements. Headline values on the 5 km grid (world total 860,108 km). Method, validation against the CIA World Factbook, WRI and NOAA, and limits: <a href=\"https://quizebra.com/geography/coastline/\">quizebra.com/geography/coastline/</a>.</p><p>Data: Open Database License (ODbL) 1.0, contains data &copy; OpenStreetMap contributors. Code: MIT.</p>",
+  "creators": [{ "name": "Quizebra" }],
+  "license": "odbl-1.0",
+  "keywords": ["coastline", "coastline length", "coastline paradox", "OpenStreetMap", "H3", "countries"],
+  "related_identifiers": [
+    { "identifier": "https://quizebra.com/geography/coastline/", "relation": "isDocumentedBy", "resource_type": "publication" },
+    { "identifier": "https://doi.org/10.14284/698", "relation": "requires", "resource_type": "dataset" }
+  ]
+}

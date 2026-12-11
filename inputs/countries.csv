@@ -1,0 +1,198 @@
+iso3,iso2,name,continent,europe44
+AFG,AF,Afghanistan,Asia,no
+ALB,AL,Albania,Europe,yes
+DZA,DZ,Algeria,Africa,no
+AND,AD,Andorra,Europe,yes
+AGO,AO,Angola,Africa,no
+ATG,AG,Antigua and Barbuda,North America,no
+ARG,AR,Argentina,South America,no
+ARM,AM,Armenia,Asia,no
+AUS,AU,Australia,Oceania,no
+AUT,AT,Austria,Europe,yes
+AZE,AZ,Azerbaijan,Asia,no
+BHR,BH,Bahrain,Asia,no
+BGD,BD,Bangladesh,Asia,no
+BRB,BB,Barbados,North America,no
+BLR,BY,Belarus,Europe,yes
+BEL,BE,Belgium,Europe,yes
+BLZ,BZ,Belize,North America,no
+BEN,BJ,Benin,Africa,no
+BTN,BT,Bhutan,Asia,no
+BOL,BO,Bolivia,South America,no
+BIH,BA,Bosnia and Herzegovina,Europe,yes
+BWA,BW,Botswana,Africa,no
+BRA,BR,Brazil,South America,no
+BRN,BN,Brunei,Asia,no
+BGR,BG,Bulgaria,Europe,yes
+BFA,BF,Burkina Faso,Africa,no
+BDI,BI,Burundi,Africa,no
+CPV,CV,Cabo Verde,Africa,no
+KHM,KH,Cambodia,Asia,no
+CMR,CM,Cameroon,Africa,no
+CAN,CA,Canada,North America,no
+CAF,CF,Central African Republic,Africa,no
+TCD,TD,Chad,Africa,no
+CHL,CL,Chile,South America,no
+CHN,CN,China,Asia,no
+COL,CO,Colombia,South America,no
+COM,KM,Comoros,Africa,no
+CRI,CR,Costa Rica,North America,no
+HRV,HR,Croatia,Europe,yes
+CUB,CU,Cuba,North America,no
+CYP,CY,Cyprus,Asia,no
+CZE,CZ,Czechia,Europe,yes
+CIV,CI,Côte d'Ivoire,Africa,no
+COD,CD,DR Congo,Africa,no
+DNK,DK,Denmark,Europe,yes
+DJI,DJ,Djibouti,Africa,no
+DMA,DM,Dominica,North America,no
+DOM,DO,Dominican Republic,North America,no
+ECU,EC,Ecuador,South America,no
+EGY,EG,Egypt,Africa,no
+SLV,SV,El Salvador,North America,no
+GNQ,GQ,Equatorial Guinea,Africa,no
+ERI,ER,Eritrea,Africa,no
+EST,EE,Estonia,Europe,yes
+SWZ,SZ,Eswatini,Africa,no
+ETH,ET,Ethiopia,Africa,no
+FJI,FJ,Fiji,Oceania,no
+FIN,FI,Finland,Europe,yes
+FRA,FR,France,Europe,yes
+GAB,GA,Gabon,Africa,no
+GEO,GE,Georgia,Asia,no
+DEU,DE,Germany,Europe,yes
+GHA,GH,Ghana,Africa,no
+GRC,GR,Greece,Europe,yes
+GRD,GD,Grenada,North America,no
+GTM,GT,Guatemala,North America,no
+GIN,GN,Guinea,Africa,no
+GNB,GW,Guinea-Bissau,Africa,no
+GUY,GY,Guyana,South America,no
+HTI,HT,Haiti,North America,no
+HND,HN,Honduras,North America,no
+HUN,HU,Hungary,Europe,yes
+ISL,IS,Iceland,Europe,yes
+IND,IN,India,Asia,no
+IDN,ID,Indonesia,Asia,no
+IRN,IR,Iran,Asia,no
+IRQ,IQ,Iraq,Asia,no
+IRL,IE,Ireland,Europe,yes
+ISR,IL,Israel,Asia,no
+ITA,IT,Italy,Europe,yes
+JAM,JM,Jamaica,North America,no
+JPN,JP,Japan,Asia,no
+JOR,JO,Jordan,Asia,no
+KAZ,KZ,Kazakhstan,Asia,no
+KEN,KE,Kenya,Africa,no
+KIR,KI,Kiribati,Oceania,no
+XKX,XK,Kosovo,Europe,yes
+KWT,KW,Kuwait,Asia,no
+KGZ,KG,Kyrgyzstan,Asia,no
+LAO,LA,Laos,Asia,no
+LVA,LV,Latvia,Europe,yes
+LBN,LB,Lebanon,Asia,no
+LSO,LS,Lesotho,Africa,no
+LBR,LR,Liberia,Africa,no
+LBY,LY,Libya,Africa,no
+LIE,LI,Liechtenstein,Europe,yes
+LTU,LT,Lithuania,Europe,yes
+LUX,LU,Luxembourg,Europe,yes
+MDG,MG,Madagascar,Africa,no
+MWI,MW,Malawi,Africa,no
+MYS,MY,Malaysia,Asia,no
+MDV,MV,Maldives,Asia,no
+MLI,ML,Mali,Africa,no
+MLT,MT,Malta,Europe,yes
+MHL,MH,Marshall Islands,Oceania,no
+MRT,MR,Mauritania,Africa,no
+MUS,MU,Mauritius,Africa,no
+MEX,MX,Mexico,North America,no
+FSM,FM,Micronesia,Oceania,no
+MDA,MD,Moldova,Europe,yes
+MCO,MC,Monaco,Europe,yes
+MNG,MN,Mongolia,Asia,no
+MNE,ME,Montenegro,Europe,yes
+MAR,MA,Morocco,Africa,no
+MOZ,MZ,Mozambique,Africa,no
+MMR,MM,Myanmar,Asia,no
+NAM,NA,Namibia,Africa,no
+NRU,NR,Nauru,Oceania,no
+NPL,NP,Nepal,Asia,no
+NLD,NL,Netherlands,Europe,yes
+NZL,NZ,New Zealand,Oceania,no
+NIC,NI,Nicaragua,North America,no
+NER,NE,Niger,Africa,no
+NGA,NG,Nigeria,Africa,no
+PRK,KP,North Korea,Asia,no
+MKD,MK,North Macedonia,Europe,yes
+NOR,NO,Norway,Europe,yes
+OMN,OM,Oman,Asia,no
+PAK,PK,Pakistan,Asia,no
+PLW,PW,Palau,Oceania,no
+PSE,PS,Palestine,Asia,no
+PAN,PA,Panama,North America,no
+PNG,PG,Papua New Guinea,Oceania,no
+PRY,PY,Paraguay,South America,no
+PER,PE,Peru,South America,no
+PHL,PH,Philippines,Asia,no
+POL,PL,Poland,Europe,yes
+PRT,PT,Portugal,Europe,yes
+QAT,QA,Qatar,Asia,no
+COG,CG,Republic of the Congo,Africa,no
+ROU,RO,Romania,Europe,yes
+RUS,RU,Russia,Europe,no
+RWA,RW,Rwanda,Africa,no
+KNA,KN,Saint Kitts and Nevis,North America,no
+LCA,LC,Saint Lucia,North America,no
+VCT,VC,Saint Vincent and the Grenadines,North America,no
+WSM,WS,Samoa,Oceania,no
+SMR,SM,San Marino,Europe,yes
+SAU,SA,Saudi Arabia,Asia,no
+SEN,SN,Senegal,Africa,no
+SRB,RS,Serbia,Europe,yes
+SYC,SC,Seychelles,Africa,no
+SLE,SL,Sierra Leone,Africa,no
+SGP,SG,Singapore,Asia,no
+SVK,SK,Slovakia,Europe,yes
+SVN,SI,Slovenia,Europe,yes
+SLB,SB,Solomon Islands,Oceania,no
+SOM,SO,Somalia,Africa,no
+ZAF,ZA,South Africa,Africa,no
+KOR,KR,South Korea,Asia,no
+SSD,SS,South Sudan,Africa,no
+ESP,ES,Spain,Europe,yes
+LKA,LK,Sri Lanka,Asia,no
+SDN,SD,Sudan,Africa,no
+SUR,SR,Suriname,South America,no
+SWE,SE,Sweden,Europe,yes
+CHE,CH,Switzerland,Europe,yes
+SYR,SY,Syria,Asia,no
+STP,ST,São Tomé and Príncipe,Africa,no
+TWN,TW,Taiwan,Asia,no
+TJK,TJ,Tajikistan,Asia,no
+TZA,TZ,Tanzania,Africa,no
+THA,TH,Thailand,Asia,no
+BHS,BS,The Bahamas,North America,no
+GMB,GM,The Gambia,Africa,no
+TLS,TL,Timor-Leste,Asia,no
+TGO,TG,Togo,Africa,no
+TON,TO,Tonga,Oceania,no
+TTO,TT,Trinidad and Tobago,North America,no
+TUN,TN,Tunisia,Africa,no
+TUR,TR,Turkey,Asia,no
+TKM,TM,Turkmenistan,Asia,no
+TUV,TV,Tuvalu,Oceania,no
+ARE,AE,UAE,Asia,no
+UGA,UG,Uganda,Africa,no
+UKR,UA,Ukraine,Europe,yes
+GBR,GB,United Kingdom,Europe,yes
+USA,US,United States,North America,no
+URY,UY,Uruguay,South America,no
+UZB,UZ,Uzbekistan,Asia,no
+VUT,VU,Vanuatu,Oceania,no
+VAT,VA,Vatican City,Europe,yes
+VEN,VE,Venezuela,South America,no
+VNM,VN,Vietnam,Asia,no
+YEM,YE,Yemen,Asia,no
+ZMB,ZM,Zambia,Africa,no
+ZWE,ZW,Zimbabwe,Africa,no

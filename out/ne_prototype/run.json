@@ -1,0 +1,15 @@
+{
+ "source": "Natural Earth 10m (map units, disputed areas, minor islands)",
+ "res": [
+  4,
+  5,
+  6,
+  7
+ ],
+ "rotations": 20,
+ "seed": 20261211,
+ "samples_per_edge": 16,
+ "stride": 4,
+ "polyline_world_km": 937253.1364361037,
+ "runtime_s": 318
+}

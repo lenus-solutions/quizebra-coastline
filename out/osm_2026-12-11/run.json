@@ -1,0 +1,31 @@
+{
+ "source": "OpenStreetMap land polygons (complete, EPSG:4326), osmdata.openstreetmap.de",
+ "osm_file": "raw/osm_land_polygons/2026-12-11/land-polygons-complete-4326/land_polygons.shp",
+ "units": "Natural Earth 10m map units + disputed areas",
+ "zones": "Marine Regions EEZ-land union v4 (2024-10-10)",
+ "res": [
+  4,
+  5,
+  6,
+  7
+ ],
+ "rotations": 20,
+ "seed": 20261211,
+ "near_km": 3.0,
+ "samples_per_edge": 16,
+ "stride": 4,
+ "samples": {
+  "4": 1880190,
+  "5": 3752563,
+  "6": 8856060,
+  "7": 22580378
+ },
+ "polyline_world_km": 1946892.9774763228,
+ "assignment_km": {
+  "near_unit": 1575357.2517728563,
+  "sea_zone": 350679.2716826777,
+  "nearest_fallback": 20856.454020826295
+ },
+ "limit": 0,
+ "runtime_s": 5136
+}

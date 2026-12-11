@@ -1,0 +1,27 @@
+{
+ "rotations": 20,
+ "r4": {
+  "ruler_km": 35.51,
+  "lines_ratio": 1.011,
+  "circle_ratio": 1.007
+ },
+ "r5": {
+  "ruler_km": 13.42,
+  "lines_ratio": 0.998,
+  "circle_ratio": 0.986
+ },
+ "r6": {
+  "ruler_km": 5.07,
+  "lines_ratio": 0.998,
+  "circle_ratio": 0.99
+ },
+ "r7": {
+  "ruler_km": 1.92,
+  "lines_ratio": 0.998,
+  "circle_ratio": 0.993
+ },
+ "koch": {
+  "dimension_measured": 1.26,
+  "dimension_true": 1.2619
+ }
+}

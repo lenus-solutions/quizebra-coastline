@@ -1,0 +1,24 @@
+cff-version: 1.2.0
+message: "If you use these data, please cite them as below."
+title: "Coastline length of every country"
+version: "1.0"
+date-released: 2026-12-11
+type: dataset
+authors:
+  - name: "Quizebra"
+    website: "https://quizebra.com/"
+license: ODbL-1.0
+url: "https://quizebra.com/geography/coastline/"
+repository-code: "https://github.com/lenus-solutions/quizebra-coastline"
+abstract: >-
+  Coastline length of 197 countries and 73 further areas (territories, disputed areas,
+  Antarctica), measured with one method for the whole world: H3 hexagon grids of four cell
+  sizes (about 35, 13, 5 and 2 km) laid over the OpenStreetMap coastline of 2026-12-11,
+  counting the cells the coast passes through. Mean of 20 random grid placements.
+keywords:
+  - coastline
+  - coastline length
+  - coastline paradox
+  - OpenStreetMap
+  - H3
+  - countries

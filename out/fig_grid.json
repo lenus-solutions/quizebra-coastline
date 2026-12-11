@@ -1,0 +1,15 @@
+{
+ "bbox": [
+  13.05,
+  -22.05,
+  14.35,
+  -20.85
+ ],
+ "res": 6,
+ "cells": 33,
+ "index_km": 172,
+ "coast_polyline_km": 167,
+ "width_km": 135,
+ "height_km": 134,
+ "svg_bytes": 27418
+}

@@ -1,0 +1,10 @@
+# inputs that are large or may not be redistributed (download them, see README.md)
+raw/
+# coast samples and test runs (several GB)
+out/*/samples/
+out/osm_test/
+out/test/
+out/osm_run.log
+research_notes/
+__pycache__/
+*.pyc

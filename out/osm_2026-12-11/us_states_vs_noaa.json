@@ -1,0 +1,35 @@
+{
+ "km_r4": {
+  "spearman_vs_general": 0.901,
+  "spearman_vs_tidal": 0.796,
+  "sum_km": 29983.0
+ },
+ "km_r5": {
+  "spearman_vs_general": 0.865,
+  "spearman_vs_tidal": 0.813,
+  "sum_km": 40591.0
+ },
+ "km_r6": {
+  "spearman_vs_general": 0.797,
+  "spearman_vs_tidal": 0.838,
+  "sum_km": 56484.0
+ },
+ "km_r7": {
+  "spearman_vs_general": 0.716,
+  "spearman_vs_tidal": 0.865,
+  "sum_km": 76142.0
+ },
+ "polyline": {
+  "spearman_vs_general": 0.551,
+  "spearman_vs_tidal": 0.836,
+  "sum_km": 176182.0
+ },
+ "noaa_sum_general_km": 19724.0,
+ "noaa_sum_tidal_km": 138542.0,
+ "excluded": {
+  "New York": "NOAA's shoreline figure for New York includes Great Lakes shore",
+  "Connecticut": "the general coastline in the source table is not from NOAA's 1975 publication"
+ },
+ "n_states": 21,
+ "spearman_general_vs_tidal": 0.738
+}

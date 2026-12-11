@@ -1,0 +1,9 @@
+box,source,runs,vertices,polyline_km,km_r4,km_r5,km_r6,km_r7,seconds
+Norway west coast (fjords),Natural Earth 10m,69,4242,6716,1632,2607,4057,5515,1
+Norway west coast (fjords),OpenStreetMap,24461,1940170,24602,1711,2914,5016,8252,20
+Aegean,Natural Earth 10m,131,6993,11008,5300,7333,8904,9863,1
+Aegean,OpenStreetMap,12514,1065039,19669,5624,8046,10162,12064,16
+Maldives (atolls),Natural Earth 10m,176,1392,518,1613,1447,985,624,0
+Maldives (atolls),OpenStreetMap,1350,54900,2431,1767,2301,2665,2330,11
+Gambia estuary,Natural Earth 10m,2,335,737,332,413,547,677,0
+Gambia estuary,OpenStreetMap,32,12011,487,184,196,239,303,9
