@@ -1,13 +1,13 @@
 cff-version: 1.2.0
 message: "If you use these data, please cite them as below."
 title: "Coastline length of every country"
-version: "1.0"
+version: "1.0.1"
 date-released: 2026-12-11
 type: dataset
 authors:
   - name: "Quizebra"
     website: "https://quizebra.com/"
-doi: 10.5281/zenodo.25101262
+doi: 10.5281/zenodo.25101261
 license: ODbL-1.0
 url: "https://quizebra.com/geography/coastline/"
 repository-code: "https://github.com/lenus-solutions/quizebra-coastline"

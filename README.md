@@ -1,12 +1,12 @@
 # Coastline length of every country
 
-[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25101262.svg)](https://doi.org/10.5281/zenodo.25101262)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25101261.svg)](https://doi.org/10.5281/zenodo.25101261)
 
 An open dataset of coastline length for 197 countries and 73 further areas (territories, disputed areas, Antarctica), measured with one method for the whole world. Results, method and figures: **https://quizebra.com/geography/coastline/**
 
 ## The data
 
-The files in [`data/`](data/) are the release (version 1.0, data as of 2026-12-11):
+The files in [`data/`](data/) are the release (version 1.0.1, data as of 2026-12-11):
 
 | File | Content |
 |---|---|
@@ -28,19 +28,32 @@ Headline values are on the 5 km grid (H3 resolution 6). On that grid the world's
 
 ## Reproduce
 
-Python 3.11 or newer with `geopandas shapely pyproj pyogrio scipy pandas numpy h3 openpyxl`.
+Python 3.11 or newer with `geopandas shapely pyproj pyogrio scipy pandas numpy openpyxl` and `h3` version 4 or newer (this release: Python 3.14, h3 4.5.1). Commands below use `python`; on Windows `py` works the same.
 
-1. Download the inputs into `raw/` (not included, see licenses):
-   - OpenStreetMap land polygons, complete, WGS84: https://osmdata.openstreetmap.de/data/land-polygons.html (about 930 MB; this release used the file of 2026-12-11 02:02 UTC)
-   - Natural Earth 1:10m: `ne_10m_admin_0_map_units`, `ne_10m_admin_0_disputed_areas`, `ne_10m_minor_islands`, `ne_10m_land`, `ne_10m_admin_1_states_provinces` from https://www.naturalearthdata.com/
-   - Marine Regions, union of country boundaries and EEZs, version 4: https://www.marineregions.org/downloads.php (download form; not redistributed here)
-   - For the comparisons: the Wikipedia lists "List of countries and dependencies by length of coastline" and "List of U.S. states and territories by coastline" (wikitext), parsed by `scripts/parse_wri.py` and `scripts/parse_noaa_states.py`
-2. `py scripts/test_synthetic.py --rot 20 --json out/synthetic.json`
-3. `py scripts/compute_osm.py <land_polygons.shp> <ne_dir> <marine_regions.shp> out/osm_<date> --res 4 5 6 7 --rot 20` (about 90 minutes on a laptop; writes coast samples of several GB)
-4. `py scripts/validate.py out/osm_<date> <wri_parsed.csv>` and `py scripts/us_states.py out/osm_<date> <ne_dir> <noaa_states.csv>`
-5. `py scripts/make_fig_grid.py ...` and `py scripts/build_page.py out/osm_<date> <site_dir>` build the page and the files in `data/`.
+1. Download the inputs (not included, see licenses):
+   - OpenStreetMap land polygons, complete, WGS84 (`land-polygons-complete-4326.zip`): https://osmdata.openstreetmap.de/data/land-polygons.html (about 930 MB; this release used the file of 2026-12-11 02:02 UTC). Unzip it.
+   - Natural Earth 1:10m, **keep them zipped** in one folder `<ne_dir>`: `ne_10m_admin_0_map_units.zip`, `ne_10m_admin_0_disputed_areas.zip`, `ne_10m_minor_islands.zip`, `ne_10m_land.zip`, `ne_10m_admin_1_states_provinces.zip` from https://www.naturalearthdata.com/
+   - Marine Regions, union of country boundaries and EEZs, version 4: https://www.marineregions.org/downloads.php (download form; not redistributed here). Unzip it.
+   - For the comparisons, the wikitext of the Wikipedia lists "List of countries and dependencies by length of coastline" and "List of U.S. states and territories by coastline" (`https://en.wikipedia.org/w/index.php?title=<title>&action=raw`), plus NOAA's https://coast.noaa.gov/data/docs/states/shorelines.pdf for reference.
+2. Tests on shapes of known length: `python scripts/test_synthetic.py --rot 20 --json out/synthetic.json`
+3. The measurement (about 90 minutes on a laptop; writes coast samples of several GB into `out/<run>/samples/`):
+   `python scripts/compute_osm.py <land_polygons.shp> <ne_dir> <EEZ_land_union_v4_202410.shp> out/osm_<date> --res 4 5 6 7 --rot 20`
+4. Comparisons:
+   `python scripts/parse_wri.py <countries wikitext> <wri_parsed.csv>`
+   `python scripts/validate.py out/osm_<date> <wri_parsed.csv>`
+   `python scripts/parse_noaa_states.py <US states wikitext> <noaa_states.csv>`
+   `python scripts/us_states.py out/osm_<date> <ne_dir> <noaa_states.csv> --rot 20`
+5. Figure 1 and the Bergen example in the text:
+   `python scripts/make_fig_grid.py <land_polygons.shp> out/fig_grid.svg out/fig_grid.json` (default area: Namibia near Cape Cross)
+   `python scripts/make_fig_grid.py <land_polygons.shp> out/fig_grid_bergen.svg out/fig_grid_bergen.json 4.4 59.95 6.6 60.95 --place "The Norwegian coast around Bergen"`
+6. Page and data files: `python scripts/build_page.py out/osm_<date> <site_dir> --ne-dir <ne_dir> --wri <wri_parsed.csv>` writes the page into `<site_dir>` and the files into `data/`. It stops if the world total or the DOI in README.md, .zenodo.json, CITATION.cff or the site's llms.txt no longer match.
 
-`scripts/compute.py` is the same method on Natural Earth only (the prototype in `out/ne_prototype/`). `inputs/` holds the country list and the CIA World Factbook 2025 values used for comparison (public domain).
+`scripts/compute.py` is the same method on Natural Earth only (the prototype in `out/ne_prototype/`). `inputs/` holds the country list and the CIA World Factbook 2025 values used for comparison (public domain); `scripts/export_inputs.py` refreshes them.
+
+## Versions
+
+- 1.0.1 (2026-12-11): same measurements; area names with their usual spelling, a sovereign_iso3 column, CSV files with a byte order mark for Excel, README.txt notes on rounding and encoding.
+- 1.0 (2026-12-11): first release.
 
 ## License
 
@@ -51,6 +64,6 @@ Sources: © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright
 
 ## Cite
 
-Quizebra (2026). Coastline length of every country, version 1.0. https://doi.org/10.5281/zenodo.25101262
+Quizebra (2026). Coastline length of every country, version 1.0.1. https://doi.org/10.5281/zenodo.25101261
 
 Corrections and questions: https://quizebra.com/contact/

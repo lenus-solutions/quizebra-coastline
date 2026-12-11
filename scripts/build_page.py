@@ -16,12 +16,13 @@ import core
 
 ROOT = Path(__file__).resolve().parents[1]
 CM = core.inputs_dir()
-VERSION = "1.0"
+VERSION = "1.0.1"
 DATA_DATE = "2026-12-11"            # OSM snapshot (osmdata.openstreetmap.de, 02:02 UTC)
 DATA_DATE_TEXT = "December 11, 2026"
 URL = "https://quizebra.com/geography/coastline/"
+NE_DIR = WRI_CSV = None   # set from the command line in main()
 REPO = "https://github.com/lenus-solutions/quizebra-coastline"
-DOI = "10.5281/zenodo.25101262"      # Zenodo concept DOI (all versions)
+DOI = "10.5281/zenodo.25101261"      # Zenodo concept DOI: always resolves to the latest version (v1.0 alone is ...262)
 GRIDS = [(6, "5km", "5 km"), (7, "2km", "2 km"), (5, "13km", "13 km"), (4, "35km", "35 km")]   # headline first
 FACTBOOK_WORLD = 356000              # CIA World Factbook, World entry, coastline
 WRI_WORLD = 1634701                  # WRI EarthTrends world total, as listed by Wikipedia
@@ -60,8 +61,9 @@ NAME_FIX = {"ATF": "French Southern and Antarctic Lands", "COK": "Cook Islands",
             "MNP": "Northern Mariana Islands", "PCN": "Pitcairn Islands", "PYF": "French Polynesia",
             "SGS": "South Georgia and the South Sandwich Islands", "SPM": "Saint Pierre and Miquelon",
             "TCA": "Turks and Caicos Islands", "VGB": "British Virgin Islands", "VIR": "US Virgin Islands",
-            "WLF": "Wallis and Futuna", "BLM": "Saint Barthelemy", "SXM": "Sint Maarten", "ALA": "Aland Islands",
-            "REU": "Reunion"}
+            "WLF": "Wallis and Futuna", "BLM": "Saint Barthélemy", "SXM": "Sint Maarten", "ALA": "Åland Islands",
+            "REU": "Réunion"}
+SOV_FIX = {"United States of America": "United States"}
 
 
 def fmt(x):
@@ -100,7 +102,7 @@ def write_downloads(C, U, W, R, iso2, site):
     c.insert(0, "rank_5km", c.coastline_km_5km.rank(ascending=False, method="min").astype(int))
 
     import units as unitsmod
-    ne = unitsmod.load_units(str(ROOT / "raw/natural_earth_10m/2026-12-11"),
+    ne = unitsmod.load_units(NE_DIR,
                              {r["iso3"]: r["name"] for r in csv.DictReader(open(CM / "countries.csv", encoding="utf-8"))}).set_index("unit")
     cname = dict(zip(C.iso3, C.name))
     u = pd.DataFrame({"area_id": U.unit, "name": [NAME_FIX.get(a, n) for a, n in zip(U.unit, U.name)],
@@ -120,9 +122,14 @@ def write_downloads(C, U, W, R, iso2, site):
             return cname[ci]
         if st in ("disputed", "unclaimed", "antarctica"):
             return ""
-        return ne.loc[a, "sovereignty_ne"] if a in ne.index else ""
+        n = ne.loc[a, "sovereignty_ne"] if a in ne.index else ""
+        return SOV_FIX.get(n, n)
     u["sovereign"] = [sovereign(a, ci, st) for a, ci, st in zip(u.area_id, u.counted_in, u.status)]
-    u = u[["area_id", "name", "status", "counted_in", "sovereign", "note"]]
+    iso_of = {v: k for k, v in cname.items()}
+    missing_sov = sorted({x for x in u.sovereign if x and x not in iso_of})
+    assert not missing_sov, f"sovereign names without iso3: {missing_sov}"
+    u["sovereign_iso3"] = [iso_of.get(x, "") for x in u.sovereign]
+    u = u[["area_id", "name", "status", "counted_in", "sovereign", "sovereign_iso3", "note"]]
     for res, key, _ in GRIDS:
         u[f"coastline_km_{key}"] = U[f"km_r{res}"].round(0).astype(int)
     for res, key, _ in GRIDS:
@@ -143,6 +150,7 @@ def write_downloads(C, U, W, R, iso2, site):
         ("status", "Areas file: country, integral part, territory, disputed, leased, unclaimed or antarctica."),
         ("counted_in", "Areas file: the country (iso3) an area is counted in; empty = counted in none of the 197 countries."),
         ("sovereign", "Areas file: the state an area belongs to (for territories such as Greenland: Denmark); empty for disputed and unclaimed areas and Antarctica."),
+        ("sovereign_iso3", "Areas file: ISO 3166-1 alpha-3 code of the sovereign state."),
         ("note", "Areas file: how an area is counted, and for countries with separately listed parts which parts are left out of that row."),
         ("coastline_km_5km", "Coastline in km measured on the H3 grid of resolution 6 (average cell length 5.07 km). The headline value."),
         ("coastline_km_2km / 13km / 35km", "The same on H3 resolution 7, 5 and 4 (average cell length 1.92, 13.42 and 35.51 km)."),
@@ -151,6 +159,8 @@ def write_downloads(C, U, W, R, iso2, site):
         ("caspian_shore_km", "Shore of the Caspian Sea (OpenStreetMap line length). Not counted as coastline."),
         ("landlocked", "true if the country has no coast on the world ocean (written True/False in the CSV files)."),
         ("areas_included", "Countries file: the areas (area_id) summed into the country."),
+        ("note on rounding", "Values are rounded to whole km; sums of rounded rows can differ from the totals by a few km."),
+        ("note on encoding", "The CSV files are UTF-8 with a byte order mark, so Excel shows accented names correctly."),
         ("note on iso2", "Namibia's code is NA; some tools read it as a missing value (in pandas use keep_default_na=False)."),
     ]
     meta = {
@@ -170,9 +180,9 @@ def write_downloads(C, U, W, R, iso2, site):
 
     site.mkdir(parents=True, exist_ok=True)
     files = {}
-    p = site / "quizebra-coastline-countries.csv"; c.to_csv(p, index=False, encoding="utf-8"); files["countries_csv"] = p
-    p = site / "quizebra-coastline-areas.csv"; u.to_csv(p, index=False, encoding="utf-8"); files["areas_csv"] = p
-    p = site / "quizebra-coastline-world.csv"; w.to_csv(p, index=False, encoding="utf-8"); files["world_csv"] = p
+    p = site / "quizebra-coastline-countries.csv"; c.to_csv(p, index=False, encoding="utf-8-sig"); files["countries_csv"] = p
+    p = site / "quizebra-coastline-areas.csv"; u.to_csv(p, index=False, encoding="utf-8-sig"); files["areas_csv"] = p
+    p = site / "quizebra-coastline-world.csv"; w.to_csv(p, index=False, encoding="utf-8-sig"); files["world_csv"] = p
     p = site / "quizebra-coastline.json"
     json.dump({"metadata": meta, "world": w.to_dict("records"), "countries": json.loads(c.to_json(orient="records")),
                "areas": json.loads(u.to_json(orient="records"))}, open(p, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
@@ -258,7 +268,7 @@ def fig_paradox(W, R):
 
 def fig_scatter(C, U, iso_name):
     """this dataset (5 km) against WRI, log-log, like for like as in validate.py"""
-    wri = pd.read_csv(ROOT / "raw/wri_via_wikipedia/2026-12-11/wri_parsed.csv")
+    wri = pd.read_csv(WRI_CSV)
     wri = wri[wri.iso3.notna() & wri.wri_km.notna()].set_index("iso3").wri_km
     ours = C.set_index("iso3").km_r6.copy()
     Ci = C.set_index("iso3")
@@ -313,8 +323,12 @@ def fig_noaa(N):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("run_dir"); ap.add_argument("site_dir"); ap.add_argument("--published", default=DATA_DATE)
+    ap.add_argument("--ne-dir", default=str(ROOT / "raw/natural_earth_10m/2026-12-11"), help="folder with the zipped Natural Earth layers")
+    ap.add_argument("--wri", default=str(ROOT / "raw/wri_via_wikipedia/2026-12-11/wri_parsed.csv"), help="output of parse_wri.py")
     a = ap.parse_args()
     run, site = Path(a.run_dir), Path(a.site_dir)
+    global NE_DIR, WRI_CSV
+    NE_DIR, WRI_CSV = a.ne_dir, a.wri
     C, U, W, V, N, S, G, R, iso2 = load(run)
     c, u, w, files = write_downloads(C, U, W, R, iso2, site)
     name = dict(zip(C.iso3, C.name))
@@ -362,8 +376,8 @@ def main():
     dist = ",\n".join(f'      {{ "@type": "DataDownload", "encodingFormat": "{mime}", "contentUrl": "{URL}{files[k].name}" }}' for k, _, _, mime in dl)
 
     title = "Coastline Length of Every Country, Measured - Quizebra"
-    desc = (f"How long is each country's coastline? One method for all {nc} countries and every territory, measured on "
-            f"OpenStreetMap at four grid sizes. Free download as CSV, Excel and JSON.")
+    desc = (f"Coastline length of all {nc} countries and their territories, measured with one method on OpenStreetMap "
+            f"at four grid sizes. Free download as CSV, Excel and JSON.")
     abstract = (
         f"A coastline has no single true length: the finer you measure, the longer it gets. The most quoted figures, from the "
         f"CIA World Factbook, were measured at different scales for different countries, and the Factbook was discontinued in "
@@ -408,6 +422,7 @@ def main():
     "name": "Coastline length of every country",
     "description": "Coastline length by country for {nc} countries, plus {n_other} territories, disputed areas and Antarctica, measured with one method: H3 hexagon grids of four cell sizes (about 35, 13, 5 and 2 km) laid over the OpenStreetMap coastline of {DATA_DATE}; every cell the coast passes through counts. World total on the 5 km grid: {fmt(world5)} km.",
     "url": "{URL}",
+    "identifier": "https://doi.org/{DOI}",
     "version": "{VERSION}",
     "datePublished": "{a.published}",
     "temporalCoverage": "{DATA_DATE}",
@@ -483,7 +498,7 @@ def main():
     <p>The coast is the edge of the land toward the sea, taken from the OpenStreetMap land polygons of {DATA_DATE_TEXT} [5], which follow the mean high water springs line. Sea means water connected to the world ocean at sea level. The Caspian Sea is not connected, so its shore is not counted (it is listed separately in the downloads), and Kazakhstan, Azerbaijan and Turkmenistan are landlocked, as on the UN list of landlocked developing countries. The coast follows bays, fjords and estuaries as far as OpenStreetMap maps them as sea; where a river ends and the sea begins is set by the mappers. Antarctica&rsquo;s coast is the edge of its ice shelves.</p>
 
     <h3>2.2 Countries and territories</h3>
-    <p>The {nc} countries are the list Quizebra uses in its geography games: the 193 UN members plus the Vatican, Palestine, Kosovo and Taiwan. A country includes its integral parts: France its overseas regions such as French Guiana and R&eacute;union, Portugal the Azores and Madeira, Spain the Canary Islands, Ceuta and Melilla, Finland the &Aring;land Islands, the Netherlands Bonaire, Sint Eustatius and Saba, the United States Alaska and Hawaii, and Norway Svalbard and Jan Mayen. Territories with their own statute are separate areas: Greenland, the Faroe Islands, Puerto Rico, Hong Kong, French Polynesia and the British overseas territories, among others. Disputed areas follow the position of the United Nations, not who controls them: Crimea counts for Ukraine, Somaliland for Somalia and Northern Cyprus for Cyprus. Where the UN takes no position, the administering state counts. Western Sahara and the Paracel and Spratly Islands are separate areas that count for no country.</p>
+    <p>The {nc} countries are the list Quizebra uses in its geography games: the 193 UN members plus the Vatican, Palestine, Kosovo and Taiwan. A country includes its integral parts: France its overseas regions such as French Guiana and R&eacute;union, Portugal the Azores and Madeira, Spain the Canary Islands, Ceuta and Melilla, Finland the &Aring;land Islands, the Netherlands Bonaire, Sint Eustatius and Saba, the United States Alaska and Hawaii, and Norway Svalbard and Jan Mayen. Territories with their own statute are separate areas: Greenland, the Faroe Islands, Puerto Rico, Hong Kong, French Polynesia and the British overseas territories, among others. Disputed areas follow the position of the United Nations, not who controls them (this decides where an area is counted; which countries are on the list is Quizebra&rsquo;s own choice): Crimea counts for Ukraine, Somaliland for Somalia and Northern Cyprus for Cyprus. Where the UN takes no position, the administering state counts. Western Sahara and the Paracel and Spratly Islands are separate areas that count for no country.</p>
     <p>Every one of the {n_areas} areas has its own row in the downloads, with the country it is counted in, so the data can be grouped differently. Together the areas cover the whole coast of the Earth; {fmt(none_km)}&nbsp;km of it (5&nbsp;km grid) is counted in none of the {nc} countries: territories such as Greenland, and Antarctica. Borders on land come from Natural Earth [6]; islands far from any border are assigned by the sea zones of Marine Regions [7].</p>
 
     <h3>2.3 Measuring</h3>
@@ -511,7 +526,7 @@ def main():
 {fig2}
       <figcaption class="cl-cap" id="cl-f2"><b>Figure 2.</b> The coastline paradox in numbers: the smaller the cells, the longer the world&rsquo;s coastline. Dashed: the OpenStreetMap line at full detail and the totals of WRI and the CIA Factbook.</figcaption>
     </figure>
-    <p>{esc(top.country[0])} has the longest coastline on every grid. Rankings shift where coasts differ in detail: Chile and Norway, with their fjords and islands, rank {int(c.set_index("iso3").loc["CHL", "rank_5km"])} and {int(c.set_index("iso3").loc["NOR", "rank_5km"])} on the 5&nbsp;km grid but only {int(C.km_r4.rank(ascending=False, method="min")[C.iso3 == "CHL"].iloc[0])} and {int(C.km_r4.rank(ascending=False, method="min")[C.iso3 == "NOR"].iloc[0])} on the 35&nbsp;km grid. Small island states behave differently: an islet counts a whole cell on any grid, so for {shrink} countries, among them Micronesia, Tuvalu and Kiribati, the coarsest grid gives more than the finest (section 5). {n_coastal} countries have a coast and {n_ll} are landlocked, the same {n_ll} as in the Factbook.</p>
+    <p>{esc(top.country[0])} has the longest coastline on every grid. Rankings shift where coasts differ in detail: Chile and Norway, with their fjords and islands, rank {int(c.set_index("iso3").loc["CHL", "rank_5km"])} and {int(c.set_index("iso3").loc["NOR", "rank_5km"])} on the 5&nbsp;km grid but only {int(C.km_r4.rank(ascending=False, method="min")[C.iso3 == "CHL"].iloc[0])} and {int(C.km_r4.rank(ascending=False, method="min")[C.iso3 == "NOR"].iloc[0])} on the 35&nbsp;km grid. Small island states behave differently: an islet counts a whole cell on any grid, so for {shrink} countries, most of them island states such as Micronesia, Tuvalu and Kiribati, the coarsest grid gives more than the finest (section 5). {n_coastal} countries have a coast and {n_ll} are landlocked, the same {n_ll} as in the Factbook.</p>
 
     <h2><span class="cl-n">4</span> Comparison With Other Sources</h2>
     <p>There is no true length to check against, so we compared the ranking of countries with the two established datasets (Table 3), counting each country as that source does (for the Factbook, Norway without Svalbard and Morocco with Western Sahara; for WRI, the Caspian shore). Our 5&nbsp;km values put the countries in nearly the same order as WRI and in a similar order to the Factbook; both agree with ours more closely than the Factbook and WRI agree with each other. Large countries have long coasts in every source, so we also compared coastline relative to land area, which removes size: the order still agrees ({vw["size_free_spearman"]:.2f} with WRI, {vf["size_free_spearman"]:.2f} with the Factbook, {fw["size_free_spearman"]:.2f} between the two).</p>
@@ -540,7 +555,7 @@ def main():
     <ul>
       <li>The values are lengths at a stated grid size, not a true length; none exists. Compare values only within one grid size.</li>
       <li>On the finer grids the result depends on how completely OpenStreetMap maps rocks, tidal flats and river mouths, which differs between countries.</li>
-      <li>Every islet counts at least one whole cell, so coasts made of many small islands come out long, on the 5&nbsp;km grid too. Unlike a ruler, a grid can then give more than the mapped line itself: on the 5&nbsp;km grid that happens for {over_line} areas, among them the Maldives ({fmt(Ci.loc["MDV", "km_r6"])}&nbsp;km against an OpenStreetMap line of {fmt(Ci.loc["MDV", "polyline_km"])}&nbsp;km). The Spratly Islands measure {fmt(Ui.loc["SPRATLY", "km_r4"])}&nbsp;km on the 35&nbsp;km grid with a line of {fmt(Ui.loc["SPRATLY", "polyline_km"])}&nbsp;km. Atoll states are therefore long compared with continental coasts.</li>
+      <li>Every islet counts at least one whole cell, so coasts made of many small islands come out long, on the 5&nbsp;km grid too. Unlike a ruler, a grid can then give more than the mapped line itself: on the 5&nbsp;km grid that happens for {over_line} areas, mostly island groups and very short coasts, among them the Maldives ({fmt(Ci.loc["MDV", "km_r6"])}&nbsp;km against an OpenStreetMap line of {fmt(Ci.loc["MDV", "polyline_km"])}&nbsp;km). The Spratly Islands measure {fmt(Ui.loc["SPRATLY", "km_r4"])}&nbsp;km on the 35&nbsp;km grid with a line of {fmt(Ui.loc["SPRATLY", "polyline_km"])}&nbsp;km. Atoll states are therefore long compared with continental coasts.</li>
       <li>Where a river or a marsh ends and the sea begins follows OpenStreetMap. In US states with wide marshes, such as Georgia and South Carolina, NOAA&rsquo;s tidal shoreline follows many creeks that OpenStreetMap counts as land or river.</li>
       <li>Assigning countries and disputed areas is a choice. We follow the UN; the area rows in the downloads allow any other grouping.</li>
       <li>The uncertainty covers only the placement of the grid, not errors in the map.</li>
@@ -579,6 +594,13 @@ def main():
 </html>
 """
     assert "—" not in page, "em dash in page"
+    # hand-written copies of the world total and the DOI elsewhere must match this build
+    for f in (site.parent / "llms.txt", ROOT / "README.md", ROOT / ".zenodo.json"):
+        if f.exists():
+            assert fmt(world5) in f.read_text(encoding="utf-8"), f"{f}: world total {fmt(world5)} not found, update it"
+    for f in (site.parent / "llms.txt", ROOT / "README.md", ROOT / "CITATION.cff"):
+        if f.exists():
+            assert DOI in f.read_text(encoding="utf-8"), f"{f}: DOI {DOI} not found, update it"
     (site / "index.html").write_text(page, encoding="utf-8")
     print(f"page {len(page) / 1024:.0f} KB;", ", ".join(f"{p.name} {kb(p)}" for p in files.values()))
 

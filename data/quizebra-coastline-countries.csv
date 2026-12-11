@@ -1,4 +1,4 @@
-rank_5km,iso3,iso2,country,coastline_km_5km,coastline_km_2km,coastline_km_13km,coastline_km_35km,uncertainty_km_5km,uncertainty_km_2km,uncertainty_km_13km,uncertainty_km_35km,osm_line_km,caspian_shore_km,landlocked,areas_included
+﻿rank_5km,iso3,iso2,country,coastline_km_5km,coastline_km_2km,coastline_km_13km,coastline_km_35km,uncertainty_km_5km,uncertainty_km_2km,uncertainty_km_13km,uncertainty_km_35km,osm_line_km,caspian_shore_km,landlocked,areas_included
 1,CAN,CA,Canada,130173,176308,93686,64814,384.8,460.9,292.6,275.6,336179,0,False,CAN
 2,RUS,RU,Russia,66819,79348,55088,44864,96.4,85.8,86.4,94.3,116252,1746,False,RUS
 3,IDN,ID,Indonesia,62438,72470,52549,43126,124.7,115.4,157.6,120.9,103155,0,False,IDN
