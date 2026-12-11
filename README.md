@@ -1,5 +1,7 @@
 # Coastline length of every country
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25101262.svg)](https://doi.org/10.5281/zenodo.25101262)
+
 An open dataset of coastline length for 197 countries and 73 further areas (territories, disputed areas, Antarctica), measured with one method for the whole world. Results, method and figures: **https://quizebra.com/geography/coastline/**
 
 ## The data
@@ -49,6 +51,6 @@ Sources: © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright
 
 ## Cite
 
-Quizebra (2026). Coastline length of every country, version 1.0. https://quizebra.com/geography/coastline/
+Quizebra (2026). Coastline length of every country, version 1.0. https://doi.org/10.5281/zenodo.25101262
 
 Corrections and questions: https://quizebra.com/contact/

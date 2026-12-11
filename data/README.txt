@@ -8,7 +8,7 @@ Coast: Edge of the land (OpenStreetMap land polygons, mean high water springs) t
 
 License: Open Database License (ODbL) 1.0, https://opendatacommons.org/licenses/odbl/1-0/
 Attribution: Quizebra (quizebra.com), contains data (c) OpenStreetMap contributors (https://www.openstreetmap.org/copyright)
-How to cite: Quizebra (2026). Coastline length of every country, version 1.0. https://quizebra.com/geography/coastline/
+How to cite: Quizebra (2026). Coastline length of every country, version 1.0. https://doi.org/10.5281/zenodo.25101262
 
 Sources:
 - OpenStreetMap land polygons, osmdata.openstreetmap.de, snapshot 2026-12-11 (ODbL, (c) OpenStreetMap contributors)

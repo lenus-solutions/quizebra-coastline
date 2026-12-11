@@ -14,7 +14,7 @@
   ],
   "license": "Open Database License (ODbL) 1.0, https://opendatacommons.org/licenses/odbl/1-0/",
   "attribution": "Quizebra (quizebra.com), contains data (c) OpenStreetMap contributors",
-  "cite": "Quizebra (2026). Coastline length of every country, version 1.0. https://quizebra.com/geography/coastline/",
+  "cite": "Quizebra (2026). Coastline length of every country, version 1.0. https://doi.org/10.5281/zenodo.25101262",
   "code": "https://github.com/lenus-solutions/quizebra-coastline",
   "columns": {
    "rank_5km": "Rank by coastline length on the 5 km grid (ties share a rank).",
