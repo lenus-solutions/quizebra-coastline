@@ -23,7 +23,7 @@ URL = "https://quizebra.com/geography/coastline/"
 NE_DIR = WRI_CSV = None   # set from the command line in main()
 REPO = "https://github.com/lenus-solutions/quizebra-coastline"
 DOI = "10.5281/zenodo.25101261"      # Zenodo concept DOI: always resolves to the latest version (v1.0 alone is ...262)
-VERSION_DOI = None                   # Zenodo DOI of VERSION alone (1.0.1 = 10.5281/zenodo.25102220); set after each release
+VERSION_DOI = "10.5281/zenodo.25563787"   # Zenodo DOI of VERSION alone (1.0.1 = 10.5281/zenodo.25102220); set after each release
 GRIDS = [(6, "5km", "5 km"), (7, "2km", "2 km"), (5, "13km", "13 km"), (4, "35km", "35 km")]   # headline first
 FACTBOOK_WORLD = 356000              # CIA World Factbook, World entry, coastline
 WRI_WORLD = 1634701                  # WRI EarthTrends world total, as listed by Wikipedia
