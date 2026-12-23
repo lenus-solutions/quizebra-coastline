@@ -93,7 +93,7 @@ statements = f"""
 <h2>Funding</h2>
 <p>This work received no external funding.</p>
 <h2>Use of AI tools</h2>
-<p>Code and text were drafted with the help of an AI assistant (Claude, Anthropic). The author directed the work, made the methodological decisions, checked the results and takes responsibility for the content.</p>
+<p>The author used an AI assistant (Claude, Anthropic) for programming and writing assistance. The author designed the study, made all methodological decisions, checked the results and takes responsibility for the content.</p>
 <h2>Acknowledgments</h2>
 <p>The coastline is the work of the OpenStreetMap contributors; the land polygons are processed by osmdata.openstreetmap.de.</p>
 """
