@@ -8,3 +8,5 @@ out/osm_run.log
 research_notes/
 __pycache__/
 *.pyc
+# preprint drafts (submitted to EarthArXiv, not part of the dataset)
+preprint/

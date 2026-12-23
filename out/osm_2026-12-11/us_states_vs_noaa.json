@@ -1,28 +1,28 @@
 {
  "km_r4": {
-  "spearman_vs_general": 0.901,
-  "spearman_vs_tidal": 0.796,
-  "sum_km": 29983.0
+  "spearman_vs_general": 0.908,
+  "spearman_vs_tidal": 0.809,
+  "sum_km": 29546.0
  },
  "km_r5": {
-  "spearman_vs_general": 0.865,
-  "spearman_vs_tidal": 0.813,
-  "sum_km": 40591.0
+  "spearman_vs_general": 0.881,
+  "spearman_vs_tidal": 0.835,
+  "sum_km": 39932.0
  },
  "km_r6": {
-  "spearman_vs_general": 0.797,
-  "spearman_vs_tidal": 0.838,
-  "sum_km": 56484.0
+  "spearman_vs_general": 0.83,
+  "spearman_vs_tidal": 0.862,
+  "sum_km": 55502.0
  },
  "km_r7": {
-  "spearman_vs_general": 0.716,
-  "spearman_vs_tidal": 0.865,
-  "sum_km": 76142.0
+  "spearman_vs_general": 0.768,
+  "spearman_vs_tidal": 0.896,
+  "sum_km": 74730.0
  },
  "polyline": {
-  "spearman_vs_general": 0.551,
-  "spearman_vs_tidal": 0.836,
-  "sum_km": 176182.0
+  "spearman_vs_general": 0.608,
+  "spearman_vs_tidal": 0.874,
+  "sum_km": 172442.0
  },
  "noaa_sum_general_km": 19724.0,
  "noaa_sum_tidal_km": 138542.0,

@@ -39,14 +39,18 @@ def main():
     noaa = noaa[noaa.general_coastline_mi.notna() & ~noaa.state.isin(list(EXCLUDE))].copy()
     states = list(noaa.state)
     adm1 = gpd.read_file(f"zip://{a.ne_dir}/ne_10m_admin_1_states_provinces.zip")
-    adm1 = adm1[(adm1.adm0_a3 == "USA") & adm1.name.isin(states)]
-    assert len(adm1) == len(states), set(states) - set(adm1.name)
+    # every US state takes part in the assignment (fix 2026-12-23: with only the compared states in the tree, the coast
+    # of the excluded New York and Connecticut went to New Jersey and Rhode Island); the exclusion applies to the comparison only
+    adm1 = adm1[adm1.adm0_a3 == "USA"]
+    names = list(adm1.name)
+    assert set(states) <= set(names), set(states) - set(names)
+    pick = [names.index(x) for x in states]
     bx, bs = [], []
     for i, (name, g) in enumerate(zip(adm1.name, adm1.geometry)):
         for p in polys(g):
             for r in [p.exterior, *p.interiors]:
                 lo, la, _, _ = core.resample(np.asarray(r.coords), 0.5)
-                bx.append(core.to_xyz(lo, la)); bs.append(np.full(len(lo), states.index(name)))
+                bx.append(core.to_xyz(lo, la)); bs.append(np.full(len(lo), names.index(name)))
     tree = cKDTree(np.concatenate(bx)); bs = np.concatenate(bs)
 
     units = pd.read_csv(run / "units.csv")
@@ -63,11 +67,11 @@ def main():
         s = np.array(mm[sel]); del mm
         _, k = tree.query(core.to_xyz(s["lon"], s["lat"]))
         st = bs[k].astype(np.int64)
-        km = np.mean([core.index_km(s["lon"], s["lat"], s["w"].astype("f8"), st, s["ring"], res, R, len(states))[0]
-                      for R in rots], axis=0)
+        km = np.mean([core.index_km(s["lon"], s["lat"], s["w"].astype("f8"), st, s["ring"], res, R, len(names))[0]
+                      for R in rots], axis=0)[pick]
         out[f"km_r{res}"] = km.round(0)
         if res == res_list[0]:
-            out["polyline_km"] = np.bincount(st, weights=s["w"], minlength=len(states)).round(0)
+            out["polyline_km"] = np.bincount(st, weights=s["w"], minlength=len(names))[pick].round(0)
         print(f"res {res}: {len(s):,} USA samples", flush=True)
     out.to_csv(run / "us_states_vs_noaa.csv", index=False)
     summ = {}

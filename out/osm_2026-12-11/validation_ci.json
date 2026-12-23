@@ -1,0 +1,51 @@
+{
+ "n_common": 144,
+ "grid_res": 6,
+ "bootstrap": 10000,
+ "seed": 20261223,
+ "spearman": {
+  "ours_vs_wri": 0.985,
+  "ours_vs_factbook": 0.951,
+  "factbook_vs_wri": 0.931
+ },
+ "ci95": {
+  "ours_vs_wri": [
+   0.975,
+   0.99
+  ],
+  "ours_vs_factbook": [
+   0.918,
+   0.97
+  ],
+  "factbook_vs_wri": [
+   0.889,
+   0.957
+  ]
+ },
+ "diff_vs_factbook_wri": {
+  "ours_vs_wri": {
+   "diff": 0.054,
+   "ci95": [
+    0.029,
+    0.091
+   ]
+  },
+  "ours_vs_factbook": {
+   "diff": 0.019,
+   "ci95": [
+    0.004,
+    0.038
+   ]
+  }
+ },
+ "top20_overlap": {
+  "ours_vs_wri": 19,
+  "ours_vs_factbook": 16,
+  "factbook_vs_wri": 16
+ },
+ "size_free": {
+  "ours_vs_wri": 0.973,
+  "ours_vs_factbook": 0.941,
+  "factbook_vs_wri": 0.898
+ }
+}

@@ -6,7 +6,7 @@ An open dataset of coastline length for 197 countries and 73 further areas (terr
 
 ## The data
 
-The files in [`data/`](data/) are the release (version 1.0.1, data as of 2026-12-11):
+The files in [`data/`](data/) are the release (version 1.0.2, data as of 2026-12-11):
 
 | File | Content |
 |---|---|
@@ -22,7 +22,7 @@ Headline values are on the 5 km grid (H3 resolution 6). On that grid the world's
 ## Method in short
 
 - **Coast:** the edge of the OpenStreetMap land polygons (mean high water springs) toward sea that is connected to the world ocean. The Caspian Sea is not sea; its shore is listed separately. Antarctica at the ice shelf edge.
-- **Measuring:** a global [H3](https://h3geo.org/) hexagon grid at resolutions 4 to 7 (cell lengths about 35, 13, 5 and 2 km). The coast is sampled every 1/16 of a cell edge; every cell the coast passes through counts once, split between areas by their share of the coast in the cell, and counts as 0.844 times the square root of its own area (the mean length of a straight line through a hexagon). Mean of 20 random placements (rotations) of the grid; the standard error is the uncertainty.
+- **Measuring:** a global [H3](https://h3geo.org/) hexagon grid at resolutions 4 to 7 (cell lengths about 35, 13, 5 and 2 km). The coast is sampled every 1/16 of a cell edge; every cell the coast passes through counts once, split between areas by their share of the coast in the cell, and counts as 0.844 times the square root of its own area (the mean length of a straight line through a hexagon). Mean of 20 placements of the grid (its standard position and 19 random rotations); the standard error is the uncertainty.
 - **Countries and areas:** integral parts count with their country, territories with their own statute are separate areas, disputed areas follow the UN position. The decisions and the research behind them: [`reports/Coastline dataset country definitions.md`](reports/Coastline%20dataset%20country%20definitions.md).
 - **Checks:** shapes of known length ([`scripts/test_synthetic.py`](scripts/test_synthetic.py)), rank agreement with the CIA World Factbook and WRI ([`scripts/validate.py`](scripts/validate.py)), and per US state with NOAA ([`scripts/us_states.py`](scripts/us_states.py)). Results in [`out/`](out/).
 
@@ -43,15 +43,18 @@ Python 3.11 or newer with `geopandas shapely pyproj pyogrio scipy pandas numpy o
    `python scripts/validate.py out/osm_<date> <wri_parsed.csv>`
    `python scripts/parse_noaa_states.py <US states wikitext> <noaa_states.csv>`
    `python scripts/us_states.py out/osm_<date> <ne_dir> <noaa_states.csv> --rot 20`
+   `python scripts/bootstrap_ci.py out/osm_<date> <wri_parsed.csv>` (95% intervals for the rank correlations, writes validation_ci.json)
 5. Figure 1 and the Bergen example in the text:
    `python scripts/make_fig_grid.py <land_polygons.shp> out/fig_grid.svg out/fig_grid.json` (default area: Namibia near Cape Cross)
    `python scripts/make_fig_grid.py <land_polygons.shp> out/fig_grid_bergen.svg out/fig_grid_bergen.json 4.4 59.95 6.6 60.95 --place "The Norwegian coast around Bergen"`
 6. Page and data files: `python scripts/build_page.py out/osm_<date> <site_dir> --ne-dir <ne_dir> --wri <wri_parsed.csv>` writes the page into `<site_dir>` and the files into `data/`. It stops if the world total or the DOI in README.md, .zenodo.json, CITATION.cff or the site's llms.txt no longer match.
+7. Preprint PDF: `python scripts/build_preprint.py <site_dir> preprint/<name>.pdf` (needs playwright with Chromium).
 
 `scripts/compute.py` is the same method on Natural Earth only (the prototype in `out/ne_prototype/`). `inputs/` holds the country list and the CIA World Factbook 2025 values used for comparison (public domain); `scripts/export_inputs.py` refreshes them.
 
 ## Versions
 
+- 1.0.2 (2026-12-23): same measurements; corrected method wording (standard grid position plus 19 random rotations), citation format, bootstrap intervals for the comparisons.
 - 1.0.1 (2026-12-11): same measurements; area names with their usual spelling, a sovereign_iso3 column, CSV files with a byte order mark for Excel, README.txt notes on rounding and encoding.
 - 1.0 (2026-12-11): first release.
 
@@ -64,6 +67,6 @@ Sources: © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright
 
 ## Cite
 
-Quizebra (2026). Coastline length of every country, version 1.0.1. https://doi.org/10.5281/zenodo.25101261
+Theiler, S. (2026). Coastline length of every country (version 1.0.2) [Data set]. Quizebra. https://doi.org/10.5281/zenodo.25101261
 
 Corrections and questions: https://quizebra.com/contact/
