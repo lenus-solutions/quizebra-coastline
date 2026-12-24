@@ -25,3 +25,16 @@ keywords:
   - OpenStreetMap
   - H3
   - countries
+references:
+  - type: article
+    title: "Coastline length of every country at four stated scales: an open dataset from OpenStreetMap and the H3 grid"
+    authors:
+      - family-names: "Theiler"
+        given-names: "Sven"
+        orcid: "https://orcid.org/0009-0002-3593-1254"
+    year: 2026
+    publisher:
+      name: "EarthArXiv"
+    status: preprint
+    doi: 10.31223/X5V832
+    url: "https://doi.org/10.31223/X5V832"

@@ -23,6 +23,8 @@ URL = "https://quizebra.com/geography/coastline/"
 NE_DIR = WRI_CSV = None   # set from the command line in main()
 REPO = "https://github.com/lenus-solutions/quizebra-coastline"
 DOI = "10.5281/zenodo.25101261"      # Zenodo concept DOI: always resolves to the latest version (v1.0 alone is ...262)
+PREPRINT_DOI = "10.31223/X5V832"   # EarthArXiv preprint on method and validation (published 2026-12-24)
+PREPRINT_TITLE = "Coastline length of every country at four stated scales: an open dataset from OpenStreetMap and the H3 grid"
 VERSION_DOI = "10.5281/zenodo.25563787"   # Zenodo DOI of VERSION alone (1.0.1 = 10.5281/zenodo.25102220); set after each release
 GRIDS = [(6, "5km", "5 km"), (7, "2km", "2 km"), (5, "13km", "13 km"), (4, "35km", "35 km")]   # headline first
 FACTBOOK_WORLD = 356000              # CIA World Factbook, World entry, coastline
@@ -614,6 +616,7 @@ def main():
     <p>All four grid sizes, the uncertainty, the length of the OpenStreetMap line, the Caspian shore, ISO codes and a description of every column are included.</p>
     <p>License: <a href="https://opendatacommons.org/licenses/odbl/1-0/" rel="noopener license" target="_blank">Open Database License (ODbL)</a>, because the data are derived from OpenStreetMap. You may use, share and adapt them, also commercially, if you credit &ldquo;Quizebra (quizebra.com), contains data &copy; <a href="https://www.openstreetmap.org/copyright" rel="noopener" target="_blank">OpenStreetMap contributors</a>&rdquo; and share adapted data under the same license. The license, sources and column descriptions are also in README.txt.</p>
     <p>How to cite: {esc(cite_text().rsplit(" ", 1)[0])} {f'<a href="https://doi.org/{DOI}" rel="noopener" target="_blank">doi.org/{DOI}</a>' if DOI else 'quizebra.com/geography/coastline/'}</p>
+    <p>Method paper: {esc(cite_text().split(" (2026)")[0])} (2026). {esc(PREPRINT_TITLE)}. EarthArXiv (preprint). <a href="https://doi.org/{PREPRINT_DOI}" rel="noopener" target="_blank">doi.org/{PREPRINT_DOI}</a></p>
     <p>When you quote a value, give the grid size and the data date, for example: {esc(top.country[0])}&rsquo;s coastline is {fmt(top.coastline_km_5km[0])}&nbsp;km on a 5&nbsp;km grid (OpenStreetMap data of {DATA_DATE_TEXT}). A value without its grid size cannot be compared with another source.</p>
     <p>The code that computes everything on this page, from the map to the tables and figures, is public: <a href="{REPO}" rel="noopener" target="_blank">github.com/lenus-solutions/quizebra-coastline</a>.</p>
     <p>Version {VERSION}, data as of {DATA_DATE_TEXT}. We plan to measure again once a year with a new OpenStreetMap snapshot. Corrections are welcome via the <a href="/contact/">contact page</a>.</p>
@@ -657,6 +660,9 @@ def main():
     for f in (site.parent / "llms.txt", ROOT / "README.md", ROOT / ".zenodo.json"):
         if f.exists():
             assert fmt(world5) in f.read_text(encoding="utf-8"), f"{f}: world total {fmt(world5)} not found, update it"
+    for f in (site.parent / "llms.txt", ROOT / "README.md", ROOT / "CITATION.cff", ROOT / ".zenodo.json"):
+        if f.exists():
+            assert PREPRINT_DOI in f.read_text(encoding="utf-8"), f"{f}: preprint DOI {PREPRINT_DOI} not found, update it"
     for f in (site.parent / "llms.txt", ROOT / "README.md", ROOT / "CITATION.cff"):
         if f.exists():
             assert DOI in f.read_text(encoding="utf-8"), f"{f}: DOI {DOI} not found, update it"

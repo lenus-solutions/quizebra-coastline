@@ -69,4 +69,6 @@ Sources: © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright
 
 Theiler, S. (2026). Coastline length of every country (version 1.0.2) [Data set]. Quizebra. https://doi.org/10.5281/zenodo.25101261
 
+Method paper: Theiler, S. (2026). Coastline length of every country at four stated scales: an open dataset from OpenStreetMap and the H3 grid. EarthArXiv (preprint). https://doi.org/10.31223/X5V832
+
 Corrections and questions: https://quizebra.com/contact/

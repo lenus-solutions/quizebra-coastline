@@ -25,6 +25,12 @@
       "resource_type": "publication"
     },
     {
+      "identifier": "10.31223/X5V832",
+      "relation": "isDescribedBy",
+      "resource_type": "publication-preprint",
+      "scheme": "doi"
+    },
+    {
       "identifier": "https://doi.org/10.14284/698",
       "relation": "requires",
       "resource_type": "dataset"
